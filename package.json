@@ -1,0 +1,49 @@
+{
+  "name": "causal-merkle",
+  "version": "0.1.0",
+  "description": "Content-addressed Merkle DAG for tamper-evident causal execution traces — agent auditability, reproducible pipelines, cryptographic provenance",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "causal-merkle": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --passWithNoTests 2>/dev/null || node --test dist/tests/*.js 2>/dev/null || npm run build && node --test dist/**/*.test.js",
+    "cli": "node dist/cli.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "merkle",
+    "dag",
+    "causal",
+    "content-addressed",
+    "agent",
+    "audit",
+    "provenance",
+    "reproducibility",
+    "cryptographic",
+    "trace"
+  ],
+  "author": "shipper-0to1",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
